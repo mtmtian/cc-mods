@@ -13,9 +13,9 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "@anthropic-ai/claude-code": "2.1.311",
-    "bun": "1.4.4",
-    "typescript": "7.0.2"
+    "@anthropic-ai/claude-code": "2.1.354",
+    "bun": "1.5.0",
+    "typescript": "7.1.2"
   },
   "allowScripts": {
     "@anthropic-ai/claude-code@2.1.311": true,
