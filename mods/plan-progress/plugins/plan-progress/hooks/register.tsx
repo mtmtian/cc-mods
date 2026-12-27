@@ -3292,7 +3292,12 @@ export const register: Register = (on, options) => {
           stages: {
             type: 'array',
             description: 'Full breakdown: when creating, or resent under the same id when the plan changes',
-            items: { type: 'object', required: ['name', 'steps'], properties: { name: { type: 'string' }, steps: { type: 'array', items: STEP_SCHEMA } } },
+            items: {
+              type: 'object',
+              required: ['steps'],
+              anyOf: [{ required: ['name'] }, { required: ['title'] }],
+              properties: { name: { type: 'string' }, title: { type: 'string' }, steps: { type: 'array', items: STEP_SCHEMA } },
+            },
           },
           steps: {
             type: 'array',

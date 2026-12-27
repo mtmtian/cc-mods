@@ -235,7 +235,12 @@ const C = {
     // a model's first guess at the format: steps as plain strings, the stage calling its name "title"; it used to
     // answer "no bar yet", as if nothing had been sent
     const r = await E.call({ id: 't', title: 'Task', stages: [{ title: 'One', steps: ['A', 'B'] }, { name: 'Two', steps: ['C'] }] })
-    return [`${E.steps('t')}; ${res(r)}`, r.deny === undefined && E.steps('t') === 'A:active B:pending C:pending' && E.bar('t').stages[0].name === 'One']
+    const stageSchema = E.toolSpec.inputSchema.properties.stages.items
+    const acceptsTitle = stageSchema.properties.title?.type === 'string' &&
+      stageSchema.required.join() === 'steps' &&
+      stageSchema.anyOf?.some(schema => schema.required.join() === 'title')
+    return [`${E.steps('t')}; ${res(r)}; schema accepts title: ${acceptsTitle}`,
+      r.deny === undefined && E.steps('t') === 'A:active B:pending C:pending' && E.bar('t').stages[0].name === 'One' && acceptsTitle]
   },
   async flat_steps_make_a_todo(E) {
     // the rules offer kind "todo" for one flat list; a flat top-level steps list is that list
